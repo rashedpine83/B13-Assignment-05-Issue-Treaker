@@ -11,3 +11,20 @@ document.getElementById("loginBtn").addEventListener("click", function () {
     }
 
 });
+
+
+// script.js
+// document.addEventListener("DOMContentLoaded", function() {
+//     const loginBtn = document.getElementById("loginBtn");
+//     const userName = document.getElementById("username");
+//     const password = document.getElementById("password");
+
+//     loginBtn.addEventListener("click", function () {
+//         if(userName.value === "admin" && password.value === "admin123"){
+//             window.location.href = "home.html";
+//         } else {
+//             alert("Wrong Username or Password");
+//         }
+//     });
+// });
+
