@@ -21,6 +21,24 @@
     </style>
 </head>
 <body>
+    <header class="text-center space-y-5 my-10">
+        <img class="mx-auto" src="./images/github-logo.png" alt="">
+        <h2 class="text-2xl font-semibold text-[#1F2937]">GitHub Issues Tracker</h2>
+        <p class="text-[#64748B]">Sign in to manage your issues</p>
+    </header>
     
+
+    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
+
+        <label class="label font-medium text-[#1F2937]">User Name</label>
+        <input id="username" type="text" class="input" placeholder="Enter User Name" />
+
+        <label class="label font-medium text-[#1F2937]">Password</label>
+        <input id="password" type="password" class="input" placeholder="Enter Password" />
+
+        <button id="loginBtn" class="btn btn-primary mt-4">Sign In</button>
+    </fieldset>
+
+    <script src="./script.js"></script>
 </body>
 </html>

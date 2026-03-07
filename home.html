@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+
+    <!-- Tailwind + daisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google font -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- font Awesome -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        *{
+            font-family: "Geist", sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <header class="flex justify-between items-center gap-1 w-11/12 mx-auto my-10">
+        <div class="flex items-center gap-2">
+            <img src="./images/github-logo.png" alt="">
+            <h2 class="text-2xl font-semibold text-[#1F2937]">GitHub Issues Tracker</h2>
+        </div>
+        <div>
+            <div class="join">
+                <div>
+                    <label class="input validator join-item">
+                    <input type="search" placeholder=" Search issues..." required />
+                    </label>
+                </div>
+                <button class="btn btn-primary join-item">+ New Issue</button>
+            </div>
+        </div>
+    </header>
+    <nav class="w-9/12 mx-auto flex justify-start items-center gap-3 my-20">
+        <div class="shadow-[0px_4px_10px_rgba(0,0,0,0.25)] w-full p-10">
+            <button type="submit" class="btn btn-primary px-10">All</button>
+            <button type="submit" class="btn px-10 btn-soft">Open</button>
+            <button type="submit" class="btn px-10 btn-soft">Close</button> 
+        </div>  
+    </nav>
+
+    <section class="flex justify-between items-center w-9/12 mx-auto shadow-[0px_4px_10px_rgba(0,0,0,0.25)] p-10">
+        <div class="flex justify-start items-center gap-3">
+            <div>
+                <img src="./images/Aperture.png" alt="">
+            </div>
+            <div>
+                <h3 class="text-[20px] font-semibold text-[#1F2937]">50 Issues</h3>
+                <p class="text-[#64748B]">Track and manage your project issues</p>
+            </div>
+        </div>
+        <div class="status-container flex gap-4">
+            <div class="open-status flex gap-2">
+                <span ><i class="fa-solid fa-circle" style="color:#00A96E;"></i></span><span>Open</span> 
+            </div>
+            <div class="close-status flex gap-2">
+                <span><i class="fa-solid fa-circle" style="color:#A855F7;"></i></span><span>Close</span> 
+            </div>
+        </div>
+    </section>
+    <section class="card Container my-15">
+        <div class="w-9/12 mx-auto grid grid-cols-3 gap-2">
+            <div class="card space-y-6 p-5 shadow-[0px_4px_10px_rgba(0,0,0,0.25)] rounded-md border-t-[5px] border-[#00A96E]">
+                <div class="flex justify-between">
+                    <button><img src="./images/Open-Status.png" alt=""></button>
+                    <button type="submit" class="btn px-10 text-rose-400 rounded-full bg-rose-200">HIGH</button> 
+                </div>
+                <div class="space-y-4">
+                    <p class="font-semibold">Fix navigation menu on mobile devices</p>
+                    <p class="line-clamp-2 text-[14px] text-[#64748B]">The navigation menu doesn't collapse properly on mobile devices The navigation menu doesn't collapse properly on mobile devicesThe navigation menu doesn't collapse properly on mobile devices</p>
+                </div>
+                <div class="flex justify-start gap-2">
+                    <button type="submit" class="btn  text-[#EF4444] rounded-full bg-[#FECACA] border border-[#EF4444]"><i class="fa-solid fa-bug" style="color: #EF4444;"></i>BUG</button>
+                    <button type="submit" class="btn text-[#D97706] rounded-full bg-[#FDE68A] border border-[#D97706]"><i class="fa-solid fa-life-ring" style="color: #D97706;"></i>HELP WANTED</button>
+                </div>
+                <hr class="border-gray-300">
+                <div>
+                    <p class="text-[14px] text-[#64748B]">#1 by john_doe</p>
+                    <p class="text-[14px] text-[#64748B]">1/15/2024</p>
+                </div>
+
+            </div>
+
+        </div>
+        
+    </section>
+    
+
+    <script src="./script.js"></script>
+</body>
+</html>
