@@ -44,9 +44,9 @@
     </header>
     <nav class="w-10/12 mx-auto flex justify-start items-center gap-3 my-20">
         <div class="shadow-[0px_4px_10px_rgba(0,0,0,0.25)] w-full px-5 py-10">
-            <button onclick="setActive(this)" type="submit" class="filter-btn btn px-10 btn-primary">All</button>
-            <button onclick="setActive(this)" type="submit" class="filter-btn btn px-10 btn-soft ">Open</button>
-            <button onclick="setActive(this)" type="submit" class="filter-btn btn px-10 btn-soft">Close</button> 
+            <button onclick="setActive(this); filterStatus('all')"  type="submit" class="filter-btn btn px-10 btn-primary">All</button>
+            <button onclick="setActive(this); filterStatus('open')" type="submit" class="filter-btn btn px-10 btn-soft ">Open</button>
+            <button onclick="setActive(this); filterStatus('closed')" type="submit" class="filter-btn btn px-10 btn-soft">Close</button> 
         </div>  
     </nav>
 
