@@ -1,3 +1,5 @@
+
+// set Active button
 function removeActive(){
     const buttons = document.querySelectorAll(".filter-btn");
 
@@ -5,29 +7,31 @@ function removeActive(){
         btn.classList.remove("btn-primary");
         btn.classList.add("btn-soft");
     });
-}
+};
 
 function setActive(button){
     removeActive();
 
     button.classList.remove("btn-soft");
     button.classList.add("btn-primary");
-}
+};
 
 
-
-
-
+// API fetch and Total issue count
 let allCards = [];
 fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
     .then((res) => res.json())
-     .then(jsonData => {
+    .then(jsonData => {
+
         allCards = jsonData.data;
         displayCard(allCards); 
+
         const issueCount = document.getElementById("issue-count")
         issueCount.innerText = allCards.length;
     });
 
+
+// filter cards by status
 const filterStatus = (status) => {
 
     let filteredCards;
@@ -49,30 +53,33 @@ const filterStatus = (status) => {
 };
 
 
-
+// loop in all cards
 const displayCard = (cards) => {
     const cardContainer = document.getElementById('card-container');
     cardContainer.innerHTML = "";
 
+    // Change border top color and btn style by status close or open
     cards.forEach(card => {
-            let borderColor = "";
+            let borderTopColor = "";
             let lowBtnBg = "";
             let lowBtnText = "";
             let checkBox = "";
 
         if(card.status.toLowerCase() === "closed"){
-            borderColor = "border-[#A855F7]";
-             lowBtnBg = "bg-[#EEEFF2]";
-             lowBtnText = "text-[#9CA3AF]";
-             checkBox =  `<img src="./images/Closed- Status .png" alt="">`;
+            borderTopColor = "border-[#A855F7]";
+            lowBtnBg = "bg-[#EEEFF2]";
+            lowBtnText = "text-[#9CA3AF]";
+            checkBox =  `<img src="./images/Closed- Status .png" alt="">`;
         }
         else{
-            borderColor = "border-[#00A96E]";
-             lowBtnBg = "bg-[#FECACA]";
-             lowBtnText = "text-[#EF4444]";
-             checkBox = `<img src="./images/Open-Status.png" alt="">`;
+            borderTopColor = "border-[#00A96E]";
+            lowBtnBg = "bg-[#FECACA]";
+            lowBtnText = "text-[#EF4444]";
+            checkBox = `<img src="./images/Open-Status.png" alt="">`;
         };
 
+
+        //Change label btn Dynamically
         let labelsHTML = "";
         card.labels.forEach(label => {
 
@@ -111,12 +118,13 @@ const displayCard = (cards) => {
         </button>`;
     }
 
-});
-
+    });
+        
+    // Created full card Dynamically
         const div = document.createElement("div"); 
         div.classList.add("p-4", "rounded-md", "mb-4"); 
 
-        div.innerHTML = `<div class="card h-full space-y-5 p-5 shadow-[0px_4px_10px_rgba(0,0,0,0.25)] rounded-md border-t-[5px] ${borderColor}">
+        div.innerHTML = `<div class="card h-full space-y-5 p-5 shadow-[0px_4px_10px_rgba(0,0,0,0.25)] rounded-md border-t-[5px] ${borderTopColor}">
             <div class="flex justify-between mb-2 space-y-5">
                 <button>${checkBox}</button>
                 <button type="submit" class="btn px-10 ${lowBtnText} rounded-full ${lowBtnBg}">${card.priority}</button> 
@@ -138,6 +146,7 @@ const displayCard = (cards) => {
     });
 };
 
+// Created search btn Dynamically
 const searchInput = document.getElementById("search-input");
 
 searchInput.addEventListener("input", function () {
