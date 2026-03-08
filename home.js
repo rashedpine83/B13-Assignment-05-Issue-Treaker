@@ -48,6 +48,8 @@ const filterStatus = (status) => {
     console.log(allCards);
 };
 
+
+
 const displayCard = (cards) => {
     const cardContainer = document.getElementById('card-container');
     cardContainer.innerHTML = "";
@@ -69,7 +71,47 @@ const displayCard = (cards) => {
              lowBtnBg = "bg-[#FECACA]";
              lowBtnText = "text-[#EF4444]";
              checkBox = `<img src="./images/Open-Status.png" alt="">`;
-        }
+        };
+
+        let labelsHTML = "";
+        card.labels.forEach(label => {
+
+    if(label === "bug"){
+        labelsHTML += `
+        <button class="btn text-[#EF4444] text-[12px] rounded-full bg-[#FECACA] border border-[#EF4444]">
+        <i class="fa-solid fa-bug"></i> BUG
+        </button>`;
+    }
+
+    else if(label === "help wanted"){
+        labelsHTML += `
+        <button class="btn text-[#D97706] text-[12px] rounded-full bg-[#FDE68A] border border-[#D97706]">
+        <i class="fa-solid fa-life-ring"></i> HELP WANTED
+        </button>`;
+    }
+
+    else if(label === "enhancement"){
+        labelsHTML += `
+        <button class="btn text-[#2563EB] text-[12px]  rounded-full bg-[#DBEAFE] border border-[#2563EB]">
+        ENHANCEMENT
+        </button>`;
+    }
+
+    else if(label === "documentation"){
+        labelsHTML += `
+        <button class="btn text-[#059669] text-[12px]  rounded-full bg-[#D1FAE5] border border-[#059669]">
+        DOCUMENTATION
+        </button>`;
+    }
+
+    else if(label === "good first issue"){
+        labelsHTML += `
+        <button class="btn text-[#7C3AED] text-[12px]  rounded-full bg-[#EDE9FE] border border-[#7C3AED]">
+        GOOD FIRST ISSUE
+        </button>`;
+    }
+
+});
 
         const div = document.createElement("div"); 
         div.classList.add("p-4", "rounded-md", "mb-4"); 
@@ -80,17 +122,10 @@ const displayCard = (cards) => {
                 <button type="submit" class="btn px-10 ${lowBtnText} rounded-full ${lowBtnBg}">${card.priority}</button> 
             </div>
             <div class="space-y-4 mb-2">
-                <p class="font-semibold">${card.title}</p>
-                <p class="line-clamp-2 text-[14px] text-[#64748B]">${card.description}</p>
+                <p class="font-semibold text-[14px] ">${card.title}</p>
+                <p class="line-clamp-2 text-[12px] text-[#64748B]">${card.description}</p>
             </div>
-            <div class="flex justify-start gap-2 my-4">
-                <button type="submit" class="btn text-[#EF4444] rounded-full bg-[#FECACA] border border-[#EF4444]">
-                    <i class="fa-solid fa-bug" style="color: #EF4444;"></i> BUG
-                </button>
-                <button type="submit" class="btn text-[#D97706] rounded-full bg-[#FDE68A] border border-[#D97706]">
-                    <i class="fa-solid fa-life-ring" style="color: #D97706;"></i> HELP WANTED
-                </button>
-            </div>
+            <div class="flex justify-start gap-2 my-4">${labelsHTML}</div>
             <hr class="border-gray-300 mb-2">
             <div>
                 <p class="text-[14px] text-[#64748B]">#${card.id} by ${card.author}</p>
@@ -102,6 +137,22 @@ const displayCard = (cards) => {
         cardContainer.append(div);
     });
 };
+
+const searchInput = document.getElementById("search-input");
+
+searchInput.addEventListener("input", function () {
+
+    const searchText = searchInput.value.toLowerCase();
+
+    const filteredCards = allCards.filter(card =>
+        card.title.toLowerCase().includes(searchText)
+    );
+
+    displayCard(filteredCards);
+
+    const issueCount = document.getElementById("issue-count");
+    issueCount.innerText = filteredCards.length;
+});
 
 
 
