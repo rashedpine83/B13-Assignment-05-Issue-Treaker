@@ -1,4 +1,13 @@
 
+//Spinner
+const showLoader = () => {
+    document.getElementById("spiner").classList.remove("hidden");
+};
+
+const hideLoader = () => {
+    document.getElementById("spiner").classList.add("hidden");
+};
+
 // set Active button
 function removeActive(){
     const buttons = document.querySelectorAll(".filter-btn");
@@ -19,7 +28,9 @@ function setActive(button){
 
 // API fetch and Total issue count
 let allCards = [];
+showLoader()
 fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
+   
     .then((res) => res.json())
     .then(jsonData => {
 
@@ -28,6 +39,7 @@ fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
 
         const issueCount = document.getElementById("issue-count")
         issueCount.innerText = allCards.length;
+        hideLoader()
     });
 
 
@@ -53,8 +65,10 @@ const filterStatus = (status) => {
 };
 
 
+
 // loop in all cards
 const displayCard = (cards) => {
+   
     const cardContainer = document.getElementById('card-container');
     cardContainer.innerHTML = "";
 
@@ -124,7 +138,7 @@ const displayCard = (cards) => {
         const div = document.createElement("div"); 
         div.classList.add("p-4", "rounded-md", "mb-4"); 
 
-        div.innerHTML = `<div class="card h-full space-y-5 p-5 shadow-[0px_4px_10px_rgba(0,0,0,0.25)] rounded-md border-t-[5px] ${borderTopColor}">
+        div.innerHTML = `<div onclick="cardDetail('${card.id}')" class="card cursor-pointer h-full space-y-5 p-5 shadow-[0px_4px_10px_rgba(0,0,0,0.25)] rounded-md border-t-[5px] ${borderTopColor}">
             <div class="flex justify-between mb-2 space-y-5">
                 <button>${checkBox}</button>
                 <button type="submit" class="btn px-10 ${lowBtnText} rounded-full ${lowBtnBg}">${card.priority}</button> 
@@ -144,6 +158,7 @@ const displayCard = (cards) => {
 
         cardContainer.append(div);
     });
+
 };
 
 // Created search btn Dynamically
@@ -163,6 +178,60 @@ searchInput.addEventListener("input", function () {
     issueCount.innerText = filteredCards.length;
 });
 
+const cardDetail = async (id) => {
+     showLoader();
+    const url = `https://phi-lab-server.vercel.app/api/v1/lab/issues`;
+
+    const res = await fetch(url);
+    const resData = await res.json();
+
+    const issue = resData.data.find(item => item.id == id);
+     hideLoader();
+    displayModal(issue);
+};
+
+const displayModal = (issue) => {
+
+    const modalContent = document.getElementById("modal-content");
+
+    
+
+    modalContent.innerHTML = `
+                <div class="space-y-6">
+                    <h3 class="text-lg font-bold">${issue.title}</h3>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <button class="btn btn-success text-white rounded-full btn-sm">Opened</button>
+                        <ul class="flex text-[#64748B] text-xs list-disc pl-5 gap-6">
+                            <li>Opened by ${issue.author}</li>
+                            <li>${issue.createdAt}</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button class="btn text-[#EF4444] text-xs rounded-full bg-[#FECACA] border border-[#EF4444]"><i class="fa-solid fa-bug"></i> BUG</button>
+    
+                        <button class="btn text-[#D97706] text-xs rounded-full bg-[#FDE68A] border border-[#D97706]"><i class="fa-solid fa-life-ring"></i> HELP WANTED</button>
+                    </div>
+                    <p class="text-sm text-gray-600">${issue.description}</p>
+                    <div class="flex flex-col sm:flex-row justify-start gap-20">
+                        <div>
+                            <p class="text-gray-500 text-sm">Assignee:</p>
+                            <p class="font-medium">${issue.assignee || "No Assignee"}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm mb-1">Priority:</p>
+                            <button class="btn btn-sm text-white rounded-full bg-red-500">${issue.priority}</button>
+                        </div>
+    
+                    </div>
+                    <div class="modal-action">
+                    <form method="dialog">
+                        <button class="btn btn-primary">Close</button>
+                    </form>
+                </div>
+    `;
+
+    document.getElementById("show_modal").showModal();
+};
 
 
 
